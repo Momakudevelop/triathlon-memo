@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>練習メモ</title>
+  <style>
+    body{font-family:Arial,"Noto Sans JP",sans-serif;margin:20px}
+    input,button{padding:8px;font-size:14px}
+    li{margin:6px 0}
+    button{cursor:pointer}
+  </style>
+</head>
+<body>
+  <h1>トライアスロン練習メモ</h1>
+
+  <input id="txt" placeholder="例：ジョグ30分">
+  <button id="add">追加</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    const txt=document.getElementById("txt");
+    const list=document.getElementById("list");
+
+    document.getElementById("add").onclick=function(){
+      const v=txt.value.trim();
+      if(v===""){ alert("入力してください"); return; }
+
+      const li=document.createElement("li");
+      li.textContent=v+" ";
+
+      const del=document.createElement("button");
+      del.textContent="削除";
+      del.onclick=function(){ li.remove(); };
+
+      li.appendChild(del);
+      list.appendChild(li);
+      txt.value="";
+    };
+  </script>
+</body>
+</html>
